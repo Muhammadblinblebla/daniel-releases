@@ -1,0 +1,185 @@
+{
+ "mirror": "https://github.com/Muhammadblinblebla/daniel-releases/releases/download/models-v1/",
+ "models": {
+  "fast": {
+   "title": "Tez",
+   "repo": "onnx-community/whisper-base",
+   "device": "wasm",
+   "dtype": {
+    "encoder_model": "q8",
+    "decoder_model_merged": "q8"
+   },
+   "files": [
+    {
+     "path": "config.json",
+     "size": 2243
+    },
+    {
+     "path": "generation_config.json",
+     "size": 3832
+    },
+    {
+     "path": "preprocessor_config.json",
+     "size": 339
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2480466
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 282682
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 2194
+    },
+    {
+     "path": "added_tokens.json",
+     "size": 34604
+    },
+    {
+     "path": "normalizer.json",
+     "size": 52666
+    },
+    {
+     "path": "vocab.json",
+     "size": 1036584
+    },
+    {
+     "path": "merges.txt",
+     "size": 493869
+    },
+    {
+     "path": "onnx/encoder_model_quantized.onnx",
+     "size": 23201314
+    },
+    {
+     "path": "onnx/decoder_model_merged_quantized.onnx",
+     "size": 53693315
+    }
+   ],
+   "size": 81284108
+  },
+  "balanced": {
+   "title": "O'rtacha",
+   "repo": "onnx-community/whisper-small",
+   "device": "wasm",
+   "dtype": {
+    "encoder_model": "q8",
+    "decoder_model_merged": "q8"
+   },
+   "files": [
+    {
+     "path": "config.json",
+     "size": 2227
+    },
+    {
+     "path": "generation_config.json",
+     "size": 3893
+    },
+    {
+     "path": "preprocessor_config.json",
+     "size": 339
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2480466
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 282683
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 2194
+    },
+    {
+     "path": "added_tokens.json",
+     "size": 34604
+    },
+    {
+     "path": "normalizer.json",
+     "size": 52666
+    },
+    {
+     "path": "vocab.json",
+     "size": 1036584
+    },
+    {
+     "path": "merges.txt",
+     "size": 493869
+    },
+    {
+     "path": "onnx/encoder_model_quantized.onnx",
+     "size": 92326160
+    },
+    {
+     "path": "onnx/decoder_model_merged_quantized.onnx",
+     "size": 156750845
+    }
+   ],
+   "size": 253466530
+  },
+  "best": {
+   "title": "Eng aniq",
+   "repo": "onnx-community/whisper-large-v3-turbo",
+   "device": "webgpu",
+   "dtype": {
+    "encoder_model": "fp16",
+    "decoder_model_merged": "q4"
+   },
+   "files": [
+    {
+     "path": "config.json",
+     "size": 1332
+    },
+    {
+     "path": "generation_config.json",
+     "size": 3897
+    },
+    {
+     "path": "preprocessor_config.json",
+     "size": 340
+    },
+    {
+     "path": "tokenizer.json",
+     "size": 2480617
+    },
+    {
+     "path": "tokenizer_config.json",
+     "size": 282843
+    },
+    {
+     "path": "special_tokens_map.json",
+     "size": 2186
+    },
+    {
+     "path": "added_tokens.json",
+     "size": 34648
+    },
+    {
+     "path": "normalizer.json",
+     "size": 52666
+    },
+    {
+     "path": "vocab.json",
+     "size": 1036558
+    },
+    {
+     "path": "merges.txt",
+     "size": 493869
+    },
+    {
+     "path": "onnx/encoder_model_fp16.onnx",
+     "size": 1274342603
+    },
+    {
+     "path": "onnx/decoder_model_merged_q4.onnx",
+     "size": 334147222
+    }
+   ],
+   "size": 1612878781
+  }
+ }
+}
