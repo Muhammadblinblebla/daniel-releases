@@ -1,0 +1,35 @@
+# Nutq modellarini (Whisper ONNX) HuggingFace'dan shu repodagi "models-v1" reliziga ko'chiradi.
+# GitHub CDN HuggingFace'dan ancha tez — ilova modelni shu yerdan yuklaydi.
+name: Mirror STT models
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view models-v1 >/dev/null 2>&1 || gh release create models-v1 --title "STT models" --notes "Daniel nutq modellari (onnx-community Whisper nusxasi)." --latest=false
+          python3 -c "
+          import json
+          d = json.load(open('models.json'))
+          for m in d['models'].values():
+              name = m['repo'].split('/')[1]
+              for f in m['files']:
+                  print(m['repo'], f['path'], name + '__' + f['path'].replace('/', '__'), f['size'])
+          " > list.txt
+          existing="$(gh release view models-v1 --json assets -q '.assets[].name')"
+          mkdir -p m
+          while read -r repo path asset size; do
+            if grep -qxF "$asset" <<<"$existing"; then echo "bor: $asset"; continue; fi
+            curl -fsSL --retry 5 -o "m/$asset" "https://huggingface.co/$repo/resolve/main/$path"
+            test "$(stat -c %s "m/$asset")" = "$size"
+            gh release upload models-v1 "m/$asset"
+            rm -f "m/$asset"
+            echo "yuklandi: $asset"
+          done < list.txt
