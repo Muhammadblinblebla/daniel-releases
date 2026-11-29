@@ -25,7 +25,7 @@ jobs:
       - name: transformers.js konvertori (3.7.6)
         run: |
           git clone --depth 1 --branch 3.7.6 https://github.com/huggingface/transformers.js tjs
-          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet -r tjs/scripts/requirements.txt
       - name: Konvertatsiya
         working-directory: tjs
