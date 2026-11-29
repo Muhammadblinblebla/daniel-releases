@@ -27,6 +27,9 @@ jobs:
           git clone --depth 1 --branch 3.7.6 https://github.com/huggingface/transformers.js tjs
           pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet -r tjs/scripts/requirements.txt
+          pip install --quiet --force-reinstall --no-deps torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet onnxscript
+          python -c "import torch, transformers, optimum; print('torch', torch.__version__, 'transformers', transformers.__version__)"
       - name: Konvertatsiya
         working-directory: tjs
         run: |
