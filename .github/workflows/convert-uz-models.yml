@@ -1,0 +1,48 @@
+# O'zbekcha uchun maxsus o'qitilgan Whisper modellarini (navai-uz, Apache-2.0) ONNX formatiga o'tkazib,
+# "models-v1" reliziga yuklaydi. Ilova ularni shu yerdan oladi.
+name: Convert Uzbek STT models
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Modellar (bo'sh joy bilan)"
+        default: "navai-uz/whisper-base-uzbek navai-uz/whisper-small-uzbek navai-uz/whisper-medium-uzbek"
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [navai-uz/whisper-base-uzbek, navai-uz/whisper-small-uzbek, navai-uz/whisper-medium-uzbek]
+    steps:
+      - name: Joy bo'shatish
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: transformers.js konvertori (3.7.6)
+        run: |
+          git clone --depth 1 --branch 3.7.6 https://github.com/huggingface/transformers.js tjs
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet -r tjs/scripts/requirements.txt
+      - name: Konvertatsiya
+        working-directory: tjs
+        run: |
+          python -m scripts.convert --quantize --model_id "${{ matrix.model }}" --modes fp16 q8 q4
+          ls -la "models/${{ matrix.model }}" "models/${{ matrix.model }}/onnx"
+      - name: Yuklash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: tjs/models/${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          name="$(basename "${{ matrix.model }}")"
+          mkdir -p ../../../up
+          for f in *.json *.txt; do [ -f "$f" ] && cp "$f" "../../../up/${name}__${f}"; done
+          for f in onnx/encoder_model_quantized.onnx onnx/decoder_model_merged_quantized.onnx onnx/encoder_model_fp16.onnx onnx/decoder_model_merged_q4.onnx; do
+            [ -f "$f" ] && cp "$f" "../../../up/${name}__onnx__$(basename "$f")"
+          done
+          cd ../../../up && ls -la
+          gh release upload models-v1 * --clobber -R "${{ github.repository }}"
